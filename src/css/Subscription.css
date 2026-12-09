@@ -1,0 +1,169 @@
+
+.subscription-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.subscription-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 30px 25px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: linear-gradient(155deg, var(--surface-light), var(--surface) 75%);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.subscription-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--armenian-orange);
+  box-shadow: var(--shadow);
+}
+
+.subscription-card.starter {
+  border-top: 3px solid var(--armenian-blue);
+}
+
+.subscription-card.premium {
+  border: 1px solid var(--armenian-orange);
+  border-top: 3px solid var(--armenian-red);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(217, 0, 18, 0.22), transparent 55%),
+    linear-gradient(155deg, #30203d, var(--surface) 80%);
+}
+
+.subscription-card.ultimate {
+  border-top: 3px solid var(--armenian-orange);
+}
+
+.popular-label {
+  align-self: flex-start;
+  margin-bottom: 20px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--armenian-red);
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.subscription-plan {
+  color: var(--armenian-orange);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.subscription-card h3 {
+  margin: 16px 0 0;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 43px;
+  letter-spacing: -2px;
+}
+
+.subscription-period {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.subscription-description {
+  min-height: 58px;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.subscription-divider {
+  height: 1px;
+  background: var(--border);
+}
+
+.subscription-card ul {
+  display: grid;
+  gap: 15px;
+  margin: 23px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.subscription-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.feature-check {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: rgba(242, 168, 0, 0.13);
+  color: var(--armenian-orange);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.subscription-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 244, 229, 0.2);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.subscription-button:hover {
+  border-color: var(--armenian-orange);
+  background: var(--armenian-blue);
+}
+
+.premium .subscription-button {
+  border-color: var(--armenian-orange);
+  background: var(--armenian-red);
+  color: white;
+}
+
+.premium .subscription-button:hover {
+  background: var(--armenian-blue);
+}
+
+@media (max-width: 900px) {
+  .subscription-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+
+  .subscription-card {
+    padding: 28px;
+  }
+
+  .subscription-description {
+    min-height: auto;
+  }
+}

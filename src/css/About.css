@@ -1,0 +1,109 @@
+.about-section {
+  width: min(1100px, calc(100% - 48px));
+  margin: 80px auto 0;
+}
+.about-section-heading {
+  max-width: 620px;
+  margin-bottom: 32px;
+}
+.about-section-heading h2 {
+  margin: 14px 0;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -1px;
+}
+.about-section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about-video-wrap {
+  overflow: hidden;
+  border: 1px solid rgba(242, 168, 0, 0.45);
+  border-radius: 24px;
+  background: #000;
+  box-shadow: var(--shadow);
+}
+.about-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.about-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.about-item {
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.about-item h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+.about-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.about-item-mark {
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-bottom: 18px;
+  background: var(--armenian-orange);
+}
+.about-item:nth-child(1) .about-item-mark {
+  background: var(--armenian-red);
+}
+.about-item:nth-child(2) .about-item-mark {
+  background: var(--armenian-blue);
+}
+
+.about-parents {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 36px;
+  border: 1px solid rgba(242, 168, 0, 0.4);
+  border-radius: 24px;
+  background: linear-gradient(
+    110deg,
+    rgba(217, 0, 18, 0.2),
+    rgba(0, 51, 160, 0.24)
+  );
+}
+.about-parents h2 {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3vw, 32px);
+}
+.about-parents p {
+  margin: 0;
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 800px) {
+  .about-section {
+    width: calc(100% - 32px);
+    margin-top: 56px;
+  }
+  .about-list {
+    grid-template-columns: 1fr;
+  }
+  .about-parents {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 26px;
+  }
+  .about-parents .button {
+    width: 100%;
+  }
+}
